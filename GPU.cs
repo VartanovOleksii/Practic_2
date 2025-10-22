@@ -9,7 +9,8 @@ public class GPU
     private DateTime _releaseDate;
     private short _memoryBusWidth;
     private decimal _launchPrice;
-    private bool _inBasket = false;
+
+    public bool InBasket { get; private set; } = false;
 
     public string ModelName
     {
@@ -106,20 +107,21 @@ public class GPU
         Console.WriteLine($"Розрядність шини: {MemoryBusWidth} біт");
         Console.WriteLine($"Дата випуску: {ReleaseDate.ToShortDateString()}");
         Console.WriteLine($"Ціна на релізі: {LaunchPrice} $");
-        if (_inBasket) { Console.WriteLine("Відеокарта знаходиться в кошику"); }
+        if (InBasket) { Console.WriteLine("Відеокарта знаходиться в кошику"); }
         else { Console.WriteLine("Відеокарта не знаходиться в кошику"); }
     }
 
-    public void YearsSinceRelease()
+    
+    public int YearsSinceRelease()
     {
-        Console.WriteLine($"Пройшло років з релізу: {DateTime.Now.Year - ReleaseDate.Year}");
+        return DateTime.Now.Year - ReleaseDate.Year;
     }
 
     public void AddToBasket()
     {
-        if (!_inBasket)
+        if (!InBasket)
         {
-            _inBasket = true;
+            InBasket = true;
             Console.WriteLine("Відеокарта додана в кошик");
         }
         else
@@ -130,9 +132,9 @@ public class GPU
 
     public void DeleteFromBasket()
     {
-        if (_inBasket)
+        if (InBasket)
         {
-            _inBasket = false;
+            InBasket = false;
             Console.WriteLine("Відеокарта видалена з кошика");
         }
         else
